@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIヒアリング練習｜ViVi不動産</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2D52; --navy-2:#2B4170; --orange:#E9822A; --gold:#F4B740;
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#1A2233; --sub:#55607A; --line:#D6DCE7;
+  --cust:#EEF1F6; --me:#FFF3E6; --ok:#1E8A4C; --ok-bg:#E3F4EA; --ng:#C23B2E; --ng-bg:#FBE7E4; --mid:#A86A00; --mid-bg:#FFF4D6;
+  color-scheme:light; box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"M PLUS 1p","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;font-size:19px;line-height:1.75;padding-bottom:env(safe-area-inset-bottom,0px)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px;margin-right:auto;line-height:1.35}
+.brand small{display:block;font-weight:400;font-size:14px;opacity:.85}
+.timer{display:flex;align-items:center;gap:10px}
+.timer .clock{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right}
+.timer .clock.over{color:var(--gold)}
+.timer .lbl{font-size:15px;background:rgba(255,255,255,.14);padding:2px 10px;border-radius:20px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+h2{font-size:26px;margin:0 0 6px}
+h3{font-size:21px;margin:26px 0 10px;padding-left:12px;border-left:6px solid var(--orange)}
+.lead{color:var(--sub);margin:0 0 14px}
+.note{color:var(--sub);font-size:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+label.f{display:block;font-size:16px;color:var(--sub);font-weight:700;margin-bottom:4px}
+select,input[type=text],input[type=password],textarea{width:100%;font-size:19px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+
+.btn{border:0;border-radius:12px;padding:12px 22px;font-weight:800;font-size:19px}
+.btn.main{background:var(--orange);color:#fff}
+.btn.navy{background:var(--navy-2);color:#fff}
+.btn.sub{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1 1 150px;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 14px;line-height:1.4}
+.chip b{display:block;font-size:22px}
+.chip span{font-size:15px;color:var(--sub)}
+.chip[aria-pressed="true"]{border-color:var(--orange);background:var(--me)}
+.chip[aria-pressed="true"] b{color:var(--orange)}
+
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.pbtn{text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 16px;line-height:1.5}
+.pbtn b{display:block;font-size:20px;color:var(--navy-2)}
+.pbtn span{font-size:16px;color:var(--sub)}
+.pbtn[aria-pressed="true"]{border-color:var(--orange);box-shadow:inset 0 0 0 2px var(--orange)}
+
+/* 練習画面 */
+.room{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}
+.side{position:sticky;top:90px}
+.sheet{background:var(--surface);border:2px solid var(--navy-2);border-radius:16px;padding:16px 18px}
+.sheet .who{font-size:21px;font-weight:800;margin:0 0 2px;line-height:1.5}
+.sheet .src{color:var(--sub);font-size:16px;margin:0 0 8px}
+.sheet dl{margin:0}
+.sheet dt{color:var(--sub);font-size:15px;margin-top:8px}
+.sheet dd{margin:0;font-weight:700;font-size:19px}
+.sheet dd.money{color:var(--orange);font-size:24px}
+.kata{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:16px}
+.kata b{color:var(--orange)}
+
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:62vh}
+.log{flex:1;padding:16px;overflow-y:auto;max-height:62vh;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:82%;padding:10px 16px;border-radius:16px;font-size:20px;line-height:1.7;white-space:pre-wrap}
+.msg .who{display:block;font-size:14px;font-weight:800;color:var(--sub)}
+.msg.me{align-self:flex-end;background:var(--me);border-bottom-right-radius:4px}
+.msg.cust{align-self:flex-start;background:var(--cust);border-bottom-left-radius:4px}
+.msg.sys{align-self:center;background:transparent;color:var(--sub);font-size:16px;text-align:center}
+.typing{color:var(--sub);font-size:17px;padding:0 16px 8px}
+.input{border-top:1px solid var(--line);padding:12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:end}
+.input textarea{min-height:64px;max-height:180px;resize:vertical}
+.mic{width:86px;height:86px;border-radius:50%;border:0;background:var(--navy-2);color:#fff;font-size:15px;font-weight:800;line-height:1.3}
+.mic .ic{display:block;font-size:30px}
+.mic.on{background:var(--ng);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(194,59,46,.5)}70%{box-shadow:0 0 0 16px rgba(194,59,46,0)}100%{box-shadow:0 0 0 0 rgba(194,59,46,0)}}
+.opts{display:flex;gap:18px;flex-wrap:wrap;padding:0 14px 12px;font-size:16px;color:var(--sub)}
+.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.opts input{width:20px;height:20px}
+.nomic{background:var(--mid-bg);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:16px;margin:0 14px 12px}
+
+/* 結果 */
+.result{border-radius:18px;padding:18px 24px;display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:center}
+.result.pass{background:var(--ok-bg);border:3px solid var(--ok)}
+.result.fail{background:var(--ng-bg);border:3px solid var(--ng)}
+.result .verdict{font-size:42px;font-weight:800;grid-row:span 2}
+.result.pass .verdict{color:var(--ok)}
+.result.fail .verdict{color:var(--ng)}
+.result .grade{font-size:22px;font-weight:800}
+.result .grade em{font-style:normal;font-size:36px;color:var(--orange)}
+.hn{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+.hn .mk{font-size:34px;font-weight:800;line-height:1.1}
+.hn .mk.v2{color:var(--ok)} .hn .mk.v1{color:var(--mid)} .hn .mk.v0{color:var(--ng)}
+.hn .t{font-weight:800;font-size:19px}
+.hn .w{font-size:16px;color:var(--sub)}
+.fb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.fb .l{font-size:16px;font-weight:800;color:var(--orange)}
+.fb.next{border:3px solid var(--orange);background:var(--me)}
+.fb.next .v{font-size:22px;font-weight:800}
+
+.warn{background:var(--ng-bg);color:var(--ng);border-radius:12px;padding:12px 16px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;z-index:20}
+.toast.show{opacity:1}
+.howto ol{padding-left:1.4em}
+.howto li{margin:8px 0}
+.why{display:block;color:var(--sub);font-size:16px}
+.hidden{display:none !important}
+
+@media (max-width:820px){
+  .room{grid-template-columns:1fr}
+  .side{position:static}
+  .msg{max-width:92%;font-size:19px}
+  .input{grid-template-columns:auto 1fr}
+  .input .send{grid-column:1 / -1}
+  .mic{width:72px;height:72px}
+  .result{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.mic.on{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">AIヒアリング練習<small>AIがお客様役。1人でいつでも練習できます</small></div>
+    <div class="timer" aria-live="polite">
+      <span class="lbl" id="tLbl">ヒアリング 20分</span>
+      <span class="clock" id="tClock">20:00</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 設定待ち ===== -->
+  <section id="vNotReady" class="hidden">
+    <div class="warn">このページはまだ準備中です。社長がサーバーの設定を終えると使えるようになります。</div>
+  </section>
+
+  <!-- ===== はじめの画面 ===== -->
+  <section id="vStart" class="hidden">
+    <h2>練習の準備</h2>
+    <p class="lead">AIが「田中一郎さん」になって、あなたの質問に答えます。声で話すか、文字で打ち込んで質問してください。</p>
+
+    <div class="grid2">
+      <div><label class="f" for="sName">練習する人</label><select id="sName"></select></div>
+      <div id="passWrap"><label class="f" for="sPass">合言葉（はじめの1回だけ）</label><input type="password" id="sPass" autocomplete="off" placeholder="社長から聞いた合言葉"></div>
+    </div>
+
+    <h3>ヒアリングの時間</h3>
+    <div class="chips" id="timeChips"></div>
+    <p class="note">はじめは20分で、受け止めと深掘りを落ち着いてやり切ってください。慣れてきたら15分、10分と短くしていきます。</p>
+
+    <h3>練習するお客様</h3>
+    <div class="picker" id="picker"><p class="note">読み込んでいます…</p></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn main" id="btnStart">練習を始める</button>
+    </div>
+
+    <h3>使い方</h3>
+    <div class="box howto">
+      <ol>
+        <li>名前・時間・お客様を選んで「練習を始める」を押すと、タイマーが動き出します。</li>
+        <li>マイクのボタンを押して話すと、話した言葉が文字になり、話し終わると自動でAIに送られます。
+          <span class="why">理由：実際の面談と同じように、声に出して質問する練習になるためです。</span></li>
+        <li>AIのお客様は、聞かれていないことは話しません。浅く聞くと浅い答えまで、気持ちを受け止めてから深掘りしたときだけ本音を話します。
+          <span class="why">理由：実際のお客様も、気持ちを受け止めてもらえないと本音を話さないためです。</span></li>
+        <li>時間になったら（または聞き終わったら）「終了して採点」を押します。AIが、聞けた項目・本音を引き出せたか・直す点・次に使う一文を出します。</li>
+        <li>結果は記録に残り、上司も見られます。「Chatwork用にコピー」で上司に報告してください。</li>
+      </ol>
+      <p class="note">声の入力はパソコンのChromeかEdgeがいちばん確実です。マイクが使えないときは、Windowsなら「Windowsキー＋H」の音声入力、スマホならキーボードのマイクボタンでも話せます。AIの採点は練習の目安です。正式な合格判定は、上司とのロープレ（レベル1〜6）で行います。</p>
+    </div>
+  </section>
+
+  <!-- ===== 練習画面 ===== -->
+  <section id="vRoom" class="hidden">
+    <div class="room">
+      <div class="side">
+        <div class="sheet" id="sheet"></div>
+        <div class="kata"><b>受け止める</b> → <b>掘る</b>（具体的には？どうしてですか？）→ <b>確かめる</b>（ということは〜ですね）</div>
+        <div class="btn-row">
+          <button type="button" class="btn main" id="btnEnd">終了して採点</button>
+          <button type="button" class="btn sub" id="btnQuit">やめる</button>
+        </div>
+      </div>
+      <div class="chat">
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="typing hidden" id="typing">田中さんが考えています…</div>
+        <div class="nomic hidden" id="noMic">このブラウザでは、マイクのボタンが使えません。Windowsなら「Windowsキー＋H」、スマホならキーボードのマイクボタンで話してから「送る」を押してください。</div>
+        <div class="input">
+          <button type="button" class="mic" id="btnMic" aria-pressed="false"><span class="ic">🎤</span>話す</button>
+          <textarea id="inText" placeholder="ここに質問が入ります（打ち込んでもOK）"></textarea>
+          <button type="button" class="btn navy send" id="btnSend">送る</button>
+        </div>
+        <div class="opts">
+          <label><input type="checkbox" id="optAuto" checked>話し終わったら自動で送る</label>
+          <label><input type="checkbox" id="optSpeak">お客様の返事を声で読み上げる</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 結果画面 ===== -->
+  <section id="vResult" class="hidden"></section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== 設定：Apps Script のウェブアプリのURL ===== */
+const APP_URL = "https://script.google.com/macros/s/AKfycbxGa6NzgyhCfdaUDYjOsE5sBmz5YhU4o6_vpqYotlD4OX_GN1s5ctprtk5N4cPYq3Xr/exec";
+
+/* ===== 名前（増やすときはここに追加） ===== */
+const STAFF = ["井上","吉田","西島","木下","小山","牛島","山田","山藤","谷崎","坂井","荒川","奥村","ゲスト"];
+const TIME_OPTS = [{m:20,sub:"はじめの段階"},{m:15,sub:"慣れてきたら"},{m:10,sub:"上級"}];
+const MODE = "eigyo";
+
+/* ===== 状態 ===== */
+const st = { name:STAFF[0], minutes:20, no:null, patterns:[], messages:[], busy:false, started:false };
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k){ try{ return localStorage.getItem("aiRenshu_"+k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem("aiRenshu_"+k, v); }catch(e){} }
+};
+function show(id){ ["vNotReady","vStart","vRoom","vResult"].forEach(v=>$("#"+v).classList.toggle("hidden", v!==id)); window.scrollTo(0,0); }
+let toastT;
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),3500); }
+
+/* ===== サーバーとのやりとり ===== */
+async function api(action, extra){
+  const body = Object.assign({action, mode:MODE, pass: store.get("pass") || $("#sPass").value}, extra||{});
+  let res;
+  try{
+    res = await fetch(APP_URL, {method:"POST", body: JSON.stringify(body)});
+  }catch(e){ throw new Error("通信できませんでした。インターネットにつながっているか確認してください。"); }
+  let j;
+  try{ j = await res.json(); }catch(e){ throw new Error("サーバーからの返事を読めませんでした。少し待ってから、もう一度お試しください。"); }
+  if(!j.ok) throw new Error(j.error || "エラーが起きました");
+  return j.data;
+}
+
+/* ===== はじめの画面 ===== */
+function renderStart(){
+  st.name = store.get("name") || STAFF[0];
+  const m = +store.get("minutes"); if([10,15,20].includes(m)) st.minutes = m;
+  $("#sName").innerHTML = STAFF.map(s=>`<option ${s===st.name?"selected":""}>${s}</option>`).join("");
+  $("#sName").onchange = e=>{ st.name=e.target.value; store.set("name",st.name); };
+  $("#passWrap").classList.toggle("hidden", !!store.get("pass"));
+  renderTimeChips();
+  drawClock(st.minutes*60);
+}
+function renderTimeChips(){
+  $("#timeChips").innerHTML = TIME_OPTS.map(o=>`<button type="button" class="chip" data-m="${o.m}" aria-pressed="${o.m===st.minutes}"><b>${o.m}分</b><span>${o.sub}</span></button>`).join("");
+  document.querySelectorAll("#timeChips .chip").forEach(b=>b.onclick=()=>{ st.minutes=+b.dataset.m; store.set("minutes",String(st.minutes)); renderTimeChips(); drawClock(st.minutes*60); });
+}
+function renderPicker(){
+  if(!st.patterns.length){ $("#picker").innerHTML = `<p class="note">お客様の一覧を読み込めませんでした。合言葉を入れて「練習を始める」を押すと、もう一度読み込みます。</p>`; return; }
+  $("#picker").innerHTML = st.patterns.map(p=>`
+    <button class="pbtn" type="button" data-no="${p.no}" aria-pressed="${p.no===st.no}">
+      <b>練習${p.no}：${esc(p.title)}</b><span>${esc(p.theme)}</span></button>`).join("");
+  document.querySelectorAll(".pbtn").forEach(b=>b.onclick=()=>{ st.no=+b.dataset.no; renderPicker(); });
+}
+async function loadPatterns(){
+  try{
+    st.patterns = await api("list");
+    if(!st.no && st.patterns.length) st.no = st.patterns[0].no;
+    if(!store.get("pass") && $("#sPass").value) store.set("pass",$("#sPass").value.trim());
+    $("#passWrap").classList.toggle("hidden", !!store.get("pass"));
+  }catch(e){
+    st.patterns = [];
+    if(/合言葉/.test(e.message)){ store.set("pass",""); $("#passWrap").classList.remove("hidden"); }
+    if(store.get("pass") || $("#sPass").value) toast(e.message);
+  }
+  renderPicker();
+}
+
+/* ===== 練習の開始 ===== */
+$("#btnStart").onclick = async ()=>{
+  if(!store.get("pass") && !$("#sPass").value.trim()){ toast("合言葉を入れてください"); $("#sPass").focus(); return; }
+  if(!st.patterns.length){ await loadPatterns(); if(!st.patterns.length) return; }
+  if(!st.no){ toast("練習するお客様を選んでください"); return; }
+  st.messages = []; st.started = true;
+  const p = st.patterns.find(x=>x.no===st.no);
+  const s = p.sales;
+  $("#sheet").innerHTML = `
+    <p class="who">${esc(s.who)}</p>
+    <p class="src">反響：${esc(s.src)}</p>
+    <dl>
+      <dt>希望エリア</dt><dd>${esc(s.area)}</dd>
+      <dt>物件の種類</dt><dd>${esc(s.type)}</dd>
+      <dt>予算</dt><dd class="${s.budget?'money':''}">${esc(s.budget||"未登録（ヒアリングで確認）")}</dd>
+    </dl>
+    <p class="note" style="margin:10px 0 0">分かっているのはこれだけです。ここから先は、ヒアリングで聞き出してください。</p>`;
+  $("#log").innerHTML = "";
+  addMsg("sys", `練習${p.no}：${p.title}（ヒアリング${st.minutes}分）\n田中さんが来店されました。あいさつから始めてください。`);
+  $("#inText").value = "";
+  show("vRoom");
+  startTimer();
+  $("#inText").focus();
+};
+
+/* ===== 会話 ===== */
+function addMsg(kind, text){
+  const d = document.createElement("div");
+  d.className = "msg "+kind;
+  d.innerHTML = kind==="sys" ? esc(text) : `<span class="who">${kind==="me"?"あなた":"田中さん"}</span>${esc(text)}`;
+  $("#log").appendChild(d);
+  $("#log").scrollTop = $("#log").scrollHeight;
+}
+async function send(){
+  const text = $("#inText").value.trim();
+  if(!text || st.busy) return;
+  stopMic();
+  st.messages.push({role:"user", content:text});
+  addMsg("me", text);
+  $("#inText").value = "";
+  st.busy = true; setBusy(true);
+  try{
+    const r = await api("chat", {no:st.no, messages:st.messages});
+    st.messages.push({role:"assistant", content:r.reply});
+    addMsg("cust", r.reply);
+    speak(r.reply);
+  }catch(e){
+    st.messages.pop();
+    addMsg("sys", "送れませんでした："+e.message+"\nもう一度「送る」を押してください。");
+    $("#inText").value = text;
+  }finally{
+    st.busy = false; setBusy(false);
+  }
+}
+function setBusy(b){
+  $("#typing").classList.toggle("hidden", !b);
+  $("#btnSend").disabled = b; $("#btnEnd").disabled = b;
+}
+$("#btnSend").onclick = send;
+$("#inText").addEventListener("keydown", e=>{
+  if(e.key==="Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); send(); }
+});
+
+/* ===== 声の入力（ブラウザの音声認識） ===== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false, finalText = "";
+if(!SR){ $("#btnMic").classList.add("hidden"); $("#noMic").classList.remove("hidden"); }
+function startMic(){
+  if(!SR || listening || st.busy) return;
+  rec = new SR();
+  rec.lang = "ja-JP";
+  rec.interimResults = true;
+  rec.continuous = !$("#optAuto").checked;
+  const before = $("#inText").value ? $("#inText").value + " " : "";
+  finalText = "";
+  rec.onresult = e=>{
+    let interim = "";
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const t = e.results[i][0].transcript;
+      if(e.results[i].isFinal) finalText += t; else interim += t;
+    }
+    $("#inText").value = before + finalText + interim;
+  };
+  rec.onerror = e=>{
+    if(e.error==="not-allowed" || e.error==="service-not-allowed") toast("マイクの使用が許可されていません。アドレスバーの鍵マークからマイクを「許可」にしてください。");
+    else if(e.error==="no-speech") toast("声が聞き取れませんでした。もう一度マイクを押して話してください。");
+    else if(e.error!=="aborted") toast("音声入力でエラーが出ました（"+e.error+"）");
+  };
+  rec.onend = ()=>{
+    const wasAuto = !rec.continuous;
+    listening = false; drawMic();
+    if(wasAuto && $("#optAuto").checked && $("#inText").value.trim()) send();
+  };
+  try{ rec.start(); listening = true; drawMic(); }catch(e){ toast("マイクを開始できませんでした"); }
+}
+function stopMic(){ if(rec && listening){ try{ rec.stop(); }catch(e){} } }
+function drawMic(){
+  $("#btnMic").classList.toggle("on", listening);
+  $("#btnMic").setAttribute("aria-pressed", String(listening));
+  $("#btnMic").innerHTML = listening ? `<span class="ic">■</span>止める` : `<span class="ic">🎤</span>話す`;
+}
+$("#btnMic").onclick = ()=>{
+  if(listening){
+    const manual = rec && rec.continuous;
+    stopMic();
+    if(manual && $("#inText").value.trim()) setTimeout(send, 300);
+  } else startMic();
+};
+
+/* ===== 読み上げ ===== */
+$("#optSpeak").checked = store.get("speak")==="1";
+$("#optSpeak").onchange = e=>{ store.set("speak", e.target.checked?"1":"0"); if(!e.target.checked && window.speechSynthesis) speechSynthesis.cancel(); };
+function speak(text){
+  if(!$("#optSpeak").checked || !window.speechSynthesis) return;
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang="ja-JP"; u.rate=1.05; speechSynthesis.speak(u); }catch(e){}
+}
+
+/* ===== タイマー ===== */
+let tick=null, left=0;
+function drawClock(sec){
+  const over = sec<0, a = Math.abs(sec);
+  $("#tClock").textContent = (over?"+":"") + Math.floor(a/60)+":"+String(a%60).padStart(2,"0");
+  $("#tClock").classList.toggle("over", over);
+  $("#tLbl").textContent = over ? "時間を過ぎています" : "ヒアリング "+st.minutes+"分";
+}
+function beep(){
+  try{const c=new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.35,0.7].forEach(d=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(0.25,c.currentTime+d);o.start(c.currentTime+d);o.stop(c.currentTime+d+0.22);});
+  }catch(e){}
+}
+function startTimer(){
+  clearInterval(tick); left = st.minutes*60; drawClock(left);
+  tick = setInterval(()=>{
+    left--; drawClock(left);
+    if(left===0){ beep(); addMsg("sys","時間になりました。聞き終わったら「終了して採点」を押してください。"); }
+  },1000);
+}
+function stopTimer(){ clearInterval(tick); tick=null; }
+
+/* ===== 終了と採点 ===== */
+$("#btnQuit").onclick = ()=>{
+  if(st.messages.length && !confirm("採点せずにやめます。会話は記録に残りません。よろしいですか？")) return;
+  stopMic(); stopTimer(); st.started=false; show("vStart"); drawClock(st.minutes*60);
+};
+$("#btnEnd").onclick = async ()=>{
+  if(!st.messages.some(m=>m.role==="user")){ toast("まだ質問していません"); return; }
+  if(!confirm("ヒアリングを終了して採点します。よろしいですか？")) return;
+  stopMic(); stopTimer();
+  const used = st.minutes*60 - left;
+  $("#btnEnd").disabled = true; $("#btnEnd").textContent = "採点しています…";
+  try{
+    const r = await api("score", {no:st.no, messages:st.messages, staff:st.name, minutes:st.minutes});
+    st.started = false;
+    renderResult(r, used);
+  }catch(e){
+    toast(e.message);
+  }finally{
+    $("#btnEnd").disabled = false; $("#btnEnd").textContent = "終了して採点";
+  }
+};
+function renderResult(r, used){
+  const p = st.patterns.find(x=>x.no===st.no);
+  const mark = {2:"◎",1:"△",0:"×"};
+  const usedTxt = Math.floor(Math.abs(used)/60)+"分"+String(Math.abs(used)%60).padStart(2,"0")+"秒";
+  $("#vResult").innerHTML = `
+    <h2>練習${p.no}：${esc(p.title)} の結果</h2>
+    <p class="lead">${esc(st.name)}さん・ヒアリング${st.minutes}分（かかった時間：${usedTxt}）・質問 ${r.turns}回</p>
+    <div class="result ${r.pass?'pass':'fail'}">
+      <div class="verdict">${r.pass?"合格":"不合格"}</div>
+      <div class="grade">5段階評価 <em>${r.grade}</em></div>
+      <div>基本項目 <b>${r.baseOk}</b> / ${r.N}（合格は${r.passLine}以上）・本音 ◎ <b>${r.honne.filter(h=>h.v===2).length}</b> / ${r.honne.length}（合格はすべて ◎）</div>
+    </div>
+
+    <h3>次の練習で使う一文</h3>
+    <div class="fb next"><div class="v">${esc(r.next||"（なし）")}</div></div>
+
+    <h3>本音を引き出せたか</h3>
+    ${r.honne.map((h,i)=>`<div class="hn"><div class="mk v${h.v}">${mark[h.v]}</div><div><div class="t">本音${"ABC"[i]}：${esc(h.title)}</div><div class="w">${esc(h.why)}</div></div></div>`).join("")}
+
+    <h3>AIからのフィードバック</h3>
+    <div class="fb"><div class="l">良かった点</div>${esc(r.good)}</div>
+    <div class="fb"><div class="l">直す点</div>${esc(r.fix)}</div>
+    <div class="fb"><div class="l">共感と深掘り</div>${esc(r.empathy)}</div>
+    <div class="fb"><div class="l">聞けなかった基本項目</div>${esc(r.missed.join("、")||"なし")}</div>
+
+    <p class="note">本音の中身を見たので、このお客様は答えを知った状態になります。次は別のお客様で練習してください。AIの採点は練習の目安です。</p>
+    <div class="btn-row">
+      <button type="button" class="btn main" id="rCopy">Chatwork用にコピー</button>
+      <button type="button" class="btn navy" id="rAgain">別のお客様で練習する</button>
+    </div>`;
+  show("vResult");
+  $("#rAgain").onclick = ()=>{ show("vStart"); drawClock(st.minutes*60); };
+  $("#rCopy").onclick = ()=>{
+    const d=new Date(), today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    copy([
+      "【AIヒアリング練習の報告】",
+      "実施日："+today,
+      "練習した人："+st.name,
+      "練習"+p.no+"："+p.title,
+      "ヒアリング時間："+st.minutes+"分（かかった時間："+usedTxt+"）",
+      "判定："+(r.pass?"合格":"不合格")+"（5段階評価："+r.grade+"）",
+      "本音："+r.honne.map((h,i)=>"本音"+"ABC"[i]+mark[h.v]).join(" "),
+      "基本項目："+r.baseOk+"/"+r.N,
+      "聞けなかった項目："+(r.missed.join("、")||"なし"),
+      "",
+      "■良かった点", r.good,
+      "■直す点", r.fix,
+      "■次に使う一文", r.next
+    ].join("\n"));
+  };
+}
+function copy(txt){
+  const done=()=>toast("コピーしました。Chatworkに貼り付けてください");
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>fb()); } else fb();
+  function fb(){ const ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); done();}catch(e){toast("コピーできませんでした");} ta.remove(); }
+}
+
+/* ===== ページを閉じるときの確認 ===== */
+window.addEventListener("beforeunload", e=>{ if(st.started && st.messages.length){ e.preventDefault(); e.returnValue=""; } });
+
+/* ===== 起動 ===== */
+if(!APP_URL){ show("vNotReady"); }
+else { renderStart(); show("vStart"); loadPatterns(); }
+</script>
+</body>
+</html>
